@@ -1,0 +1,103 @@
+// Prisma schema — SQLite for zero-config local dev.
+// To move to Postgres later: change `provider` to "postgresql" and
+// point DATABASE_URL at your database. List fields are stored as JSON
+// strings so the schema stays portable across providers.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Single-row site profile (id is always "main").
+model Profile {
+  id           String   @id @default("main")
+  name         String
+  brand        String
+  role         String
+  headline     String
+  tagline      String
+  intro        String
+  bio          String
+  email        String
+  location     String
+  timezone     String
+  availability String
+  coreFocus    String
+  portrait     String
+  resumeUrl    String?
+  playHeadline String
+  socials      String // JSON: { label, url }[]
+  stats        String // JSON: { value, label }[]
+  copy         String   @default("{}") // JSON: SiteCopy (section headings)
+  updatedAt    DateTime @updatedAt
+}
+
+/// Education, internships and leadership roles.
+model TimelineItem {
+  id          String  @id @default(cuid())
+  order       Int
+  kind        String // education | internship | leadership
+  title       String
+  org         String
+  date        String
+  location    String?
+  description String
+}
+
+model SkillCategory {
+  id     String @id @default(cuid())
+  name   String
+  blurb  String
+  order  Int
+  skills String // JSON: string[]
+}
+
+model Service {
+  id           String @id @default(cuid())
+  order        Int
+  title        String
+  summary      String
+  scope        String // JSON: string[]
+  deliverables String // JSON: string[]
+  stack        String // JSON: string[]
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  order       Int
+  title       String
+  category    String
+  year        String
+  role        String
+  summary     String
+  description String
+  image       String
+  tags        String // JSON: string[]
+  highlights  String // JSON: { value, label }[]
+  stack       String // JSON: string[]
+  links       String // JSON: { live?, repo?, caseStudy? }
+  featured    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  company   String?
+  budget    String?
+  message   String
+  ip        String?
+  userAgent String?
+  notified  Boolean  @default(false)
+  status    String   @default("new") // new | read | replied | archived
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

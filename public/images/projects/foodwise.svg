@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <!-- PLACEHOLDER PREVIEW for FoodWise — replace with a real screenshot (16:10, e.g. foodwise.png)
+       and update `image` for this project in src/data/seed.ts -->
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
+    <pattern id="map" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d2d" stop-opacity=".15"/><stop offset="1" stop-color="#ff4d2d"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#0b0b0b"/>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <g font-family="monospace">
+    <!-- map / location discovery -->
+    <rect x="80" y="80" width="820" height="560" rx="12" fill="#0f0f0f" stroke="#262626"/>
+    <rect x="80" y="80" width="820" height="560" rx="12" fill="url(#map)"/>
+    <path d="M80 420 C 300 380, 420 520, 640 470 S 860 360, 900 380" stroke="#2f2f2f" stroke-width="18" fill="none"/>
+    <path d="M380 80 C 400 260, 330 400, 420 640" stroke="#2a2a2a" stroke-width="14" fill="none"/>
+    <circle cx="300" cy="260" r="70" fill="#ff4d2d" fill-opacity=".12"/>
+    <g fill="#ff4d2d"><circle cx="300" cy="260" r="12"/><circle cx="620" cy="330" r="10"/><circle cx="520" cy="540" r="10"/></g>
+    <g fill="#ddd"><circle cx="720" cy="210" r="9"/><circle cx="200" cy="500" r="9"/><circle cx="810" cy="520" r="9"/></g>
+    <text x="110" y="125" font-size="18" fill="#888">NEARBY SURPLUS · 3 KM</text>
+
+    <!-- listings -->
+    <rect x="940" y="80" width="580" height="560" rx="12" fill="#0f0f0f" stroke="#262626"/>
+    <text x="975" y="125" font-size="18" fill="#888">LISTINGS</text>
+    <g fill="#151515" stroke="#2a2a2a">
+      <rect x="970" y="150" width="520" height="100" rx="8"/><rect x="970" y="265" width="520" height="100" rx="8"/><rect x="970" y="380" width="520" height="100" rx="8"/><rect x="970" y="495" width="520" height="100" rx="8"/>
+    </g>
+    <g fill="#3a3a3a"><rect x="990" y="170" width="60" height="60" rx="6"/><rect x="990" y="285" width="60" height="60" rx="6"/><rect x="990" y="400" width="60" height="60" rx="6"/><rect x="990" y="515" width="60" height="60" rx="6"/></g>
+    <g fill="#e6e6e6"><rect x="1070" y="180" width="200" height="14" rx="3"/></g>
+    <g fill="#444"><rect x="1070" y="295" width="240" height="14" rx="3"/><rect x="1070" y="410" width="180" height="14" rx="3"/><rect x="1070" y="525" width="220" height="14" rx="3"/></g>
+    <g fill="#2a2a2a"><rect x="1070" y="208" width="300" height="10" rx="3"/><rect x="1070" y="323" width="260" height="10" rx="3"/><rect x="1070" y="438" width="320" height="10" rx="3"/><rect x="1070" y="553" width="280" height="10" rx="3"/></g>
+    <rect x="1370" y="180" width="100" height="36" rx="18" fill="#ff4d2d"/><text x="1388" y="204" font-size="16" fill="#000">DONATE</text>
+
+    <!-- surplus prediction -->
+    <rect x="80" y="680" width="1440" height="240" rx="12" fill="#0f0f0f" stroke="#262626"/>
+    <text x="115" y="725" font-size="18" fill="#888">PREDICTED SURPLUS · NEXT 7 DAYS</text>
+    <g fill="url(#bar)">
+      <rect x="140" y="820" width="120" height="70"/><rect x="330" y="790" width="120" height="100"/><rect x="520" y="760" width="120" height="130"/><rect x="710" y="800" width="120" height="90"/><rect x="900" y="750" width="120" height="140"/><rect x="1090" y="780" width="120" height="110"/><rect x="1280" y="810" width="120" height="80"/>
+    </g>
+    <path d="M120 890 H 1480" stroke="#333"/>
+  </g>
+  <text x="80" y="965" font-family="monospace" font-size="18" fill="#555">FOODWISE · PREVIEW PLACEHOLDER</text>
+</svg>

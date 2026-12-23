@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <!-- PLACEHOLDER PREVIEW for PitchBridge — replace with a real screenshot (16:10, e.g. pitchbridge.png)
+       and update `image` for this project in src/data/seed.ts -->
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".04"/></pattern>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ff4d2d" stop-opacity=".28"/><stop offset="1" stop-color="#ff4d2d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#0b0b0b"/>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <!-- innovator column -->
+    <text x="110" y="130" font-family="monospace" font-size="20" fill="#777">INNOVATORS</text>
+    <g fill="#121212" stroke="#2a2a2a">
+      <rect x="100" y="160" width="460" height="170" rx="12"/>
+      <rect x="100" y="350" width="460" height="170" rx="12"/>
+      <rect x="100" y="540" width="460" height="170" rx="12"/>
+    </g>
+    <rect x="100" y="160" width="460" height="170" rx="12" fill="none" stroke="#ff4d2d"/>
+    <g fill="#3a3a3a"><circle cx="160" cy="215" r="26"/><circle cx="160" cy="405" r="26"/><circle cx="160" cy="595" r="26"/></g>
+    <g fill="#e8e8e8"><rect x="205" y="200" width="200" height="16" rx="3"/></g>
+    <g fill="#444"><rect x="205" y="390" width="230" height="16" rx="3"/><rect x="205" y="580" width="180" height="16" rx="3"/></g>
+    <g fill="#2c2c2c"><rect x="130" y="265" width="390" height="12" rx="3"/><rect x="130" y="290" width="300" height="12" rx="3"/><rect x="130" y="455" width="380" height="12" rx="3"/><rect x="130" y="645" width="340" height="12" rx="3"/></g>
+
+    <!-- bridge -->
+    <path d="M580 245 C 760 245, 840 500, 1020 500" stroke="#ff4d2d" stroke-width="3" fill="none" stroke-dasharray="10 8"/>
+    <path d="M580 435 C 760 435, 840 500, 1020 500" stroke="#555" stroke-width="2" fill="none"/>
+    <path d="M580 625 C 760 625, 840 500, 1020 500" stroke="#555" stroke-width="2" fill="none"/>
+    <circle cx="800" cy="410" r="62" fill="#0b0b0b" stroke="#ff4d2d" stroke-width="3"/>
+    <text x="800" y="420" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">PB</text>
+
+    <!-- investor panel -->
+    <text x="1040" y="130" font-family="monospace" font-size="20" fill="#777">INVESTOR MATCH</text>
+    <rect x="1030" y="160" width="470" height="550" rx="12" fill="#111" stroke="#2a2a2a"/>
+    <circle cx="1110" cy="240" r="36" fill="#ff4d2d"/>
+    <rect x="1165" y="222" width="220" height="18" rx="3" fill="#eee"/>
+    <rect x="1165" y="252" width="150" height="12" rx="3" fill="#444"/>
+    <g fill="#2c2c2c"><rect x="1070" y="320" width="390" height="12" rx="3"/><rect x="1070" y="348" width="360" height="12" rx="3"/><rect x="1070" y="376" width="300" height="12" rx="3"/></g>
+    <g font-family="monospace" font-size="17" fill="#ccc">
+      <rect x="1070" y="430" width="120" height="40" rx="20" fill="none" stroke="#444"/><text x="1093" y="456">FinTech</text>
+      <rect x="1205" y="430" width="120" height="40" rx="20" fill="none" stroke="#444"/><text x="1233" y="456">Seed</text>
+      <rect x="1340" y="430" width="120" height="40" rx="20" fill="none" stroke="#444"/><text x="1365" y="456">EdTech</text>
+    </g>
+    <rect x="1070" y="610" width="390" height="64" rx="8" fill="#ff4d2d"/>
+    <text x="1265" y="650" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#000">CONNECT</text>
+  </g>
+  <text x="100" y="900" font-family="monospace" font-size="18" fill="#555">PITCHBRIDGE · PREVIEW PLACEHOLDER</text>
+</svg>

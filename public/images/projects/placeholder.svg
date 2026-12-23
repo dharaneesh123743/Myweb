@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <!-- Generic fallback shown when a project image is missing or fails to load. -->
+  <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs>
+  <rect width="1600" height="1000" fill="#0b0b0b"/>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect x="700" y="400" width="200" height="140" rx="10" fill="none" stroke="#444" stroke-width="4"/>
+  <circle cx="750" cy="445" r="16" fill="#ff4d2d"/>
+  <path d="M715 525 L 780 470 L 830 510 L 860 485 L 885 525 Z" fill="#333"/>
+  <text x="800" y="600" text-anchor="middle" font-family="monospace" font-size="22" fill="#666">IMAGE COMING SOON</text>
+</svg>
