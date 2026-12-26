@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #070807;
+  --color-ink-2: #0b0d0b;
+  --color-card: #111411;
+  --color-line: #232823;
+  --color-paper: #f1f3ea;
+  --color-mute: #98a196;
+  --color-lime: #c8f53b;
+  --color-lime-2: #b9f227;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; background: var(--color-ink); scroll-padding-top: 5rem; }
+body { color: var(--color-paper); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--color-lime); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+  .card { @apply rounded-2xl border border-line bg-card; }
+  .label { @apply font-mono text-[11px] uppercase tracking-[0.16em] text-mute; }
+  .display { @apply font-semibold tracking-[-0.04em] leading-[0.98] text-balance; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5; }
+  .btn-lime { @apply bg-lime text-ink hover:bg-lime-2; }
+  .btn-ghost { @apply border border-line text-paper hover:border-mute; }
+}
+
+/* Focus ring must stay visible on lime surfaces. */
+.on-lime :focus-visible { outline-color: var(--color-ink); }
+
+.grid-dots {
+  background-image: radial-gradient(#ffffff14 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.pulse { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
