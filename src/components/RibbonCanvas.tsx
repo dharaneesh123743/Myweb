@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 export const ribbons = [
-  { color: "200,245,59", y: 0.42, amp: 0.2, speed: 0.55, freq: 1.1, phase: 0 },
-  { color: "52,211,153", y: 0.55, amp: 0.24, speed: -0.4, freq: 0.85, phase: 2 },
-  { color: "185,242,39", y: 0.62, amp: 0.15, speed: 0.3, freq: 1.5, phase: 4 },
+  { color: "230,183,148", y: 0.42, amp: 0.2, speed: 0.55, freq: 1.1, phase: 0 },
+  { color: "255,226,203", y: 0.55, amp: 0.24, speed: -0.4, freq: 0.85, phase: 2 },
+  { color: "242,203,173", y: 0.62, amp: 0.15, speed: 0.3, freq: 1.5, phase: 4 },
 ];
 
 export function RibbonCanvas({ className }: { className?: string }) {

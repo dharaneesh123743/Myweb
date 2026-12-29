@@ -43,7 +43,7 @@ export function Internships() {
               <article
                 onPointerMove={tilt}
                 onPointerLeave={(ev) => (ev.currentTarget.style.transform = "")}
-                className="relative h-full rounded-3xl border border-lime/50 bg-gradient-to-br from-lime/15 via-card to-card p-7 shadow-[0_30px_70px_-30px_rgba(200,245,59,0.45)] transition-transform duration-200 ease-out [transform-style:preserve-3d] sm:p-9"
+                className="relative h-full rounded-3xl border border-lime/50 bg-gradient-to-br from-lime/15 via-card to-card p-7 shadow-[0_30px_70px_-30px_rgba(230,183,148,0.45)] transition-transform duration-200 ease-out [transform-style:preserve-3d] sm:p-9"
               >
                 <span aria-hidden style={depth(25)} className="display absolute right-7 top-6 text-7xl text-lime/20">0{i + 1}</span>
                 <p style={depth(55)} className="inline-block rounded-full bg-lime px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink">

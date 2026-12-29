@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 /**
  * Dotted portrait: a photo stippled into thousands of theme-coloured dots that fly in,
- * react to the cursor and scatter as the page scrolls. Ported from the
+ * gather from across the whole hero, spread out again
+ * on a loop, react to the cursor and scatter as the page scrolls. Ported from the
  * previous portfolio with the same motion settings. Dots are tinted by tone.
  */
 const CONFIG = {
@@ -29,8 +30,12 @@ const CONFIG = {
   dotSizeMax: 1.2,
   dotOpacity: 1.0,
   dotShape: "round" as "round" | "square",
-  introDuration: 2.6,
-  introStagger: 2.2,
+  introDuration: 4.5,    // seconds to gather
+  introStagger: 2.0,
+  holdDuration: 5.0,     // seconds the portrait stays formed
+  outDuration: 4.0,      // seconds to spread back over the page
+  restDuration: 1.0,
+  looseAlpha: 0.3,       // dot strength while spread out, so text stays readable
   introSpread: 1.0,
   introSwirl: 140,
   scrollRangeVh: 0.9, // hero sits at the top, so scatter completes within one screen of scrolling
@@ -52,7 +57,7 @@ const CONFIG = {
   speed: 1.0,
   maxDPR: 3,
   // shadows -> midtones -> highlights
-  dotColors: ["#34d399", "#8fdc5a", "#c8f53b"],
+  dotColors: ["#cf9a80", "#e6b794", "#ffe2cb"],
 };
 
 const TAU = Math.PI * 2;
@@ -72,7 +77,8 @@ function mulberry32(a: number) {
   };
 }
 
-type View = { w: number; h: number; dpr: number; diag: number };
+type Box = { x: number; y: number; w: number; h: number };
+type View = { w: number; h: number; dpr: number; diag: number; box: Box };
 type Sample = { x: number; y: number; cellW: number; cellH: number; tone: number; a: number; sp: number };
 
 function boxBlurWeighted(L: Float32Array, A: Float32Array, w: number, h: number, r: number) {
@@ -134,10 +140,11 @@ function opaqueBand(img: HTMLImageElement): [number, number] {
 function layoutImage(img: HTMLImageElement, view: View) {
   const C = CONFIG;
   const [t0, t1] = opaqueBand(img);
-  const fit = Math.min(view.w / img.width, (view.h - TOP_MARGIN) / (Math.max(0.05, t1 - t0) * img.height));
+  const { box } = view;
+  const fit = Math.min(box.w / img.width, (box.h - TOP_MARGIN) / (Math.max(0.05, t1 - t0) * img.height));
   const drawW = img.width * fit, drawH = img.height * fit;
-  const left = (view.w - drawW) / 2 + C.imageOffsetX;
-  const top = TOP_MARGIN - t0 * drawH + C.imageOffsetY;
+  const left = box.x + (box.w - drawW) / 2 + C.imageOffsetX;
+  const top = box.y + TOP_MARGIN - t0 * drawH + C.imageOffsetY;
   return { fit, drawW, drawH, left, top };
 }
 
@@ -221,9 +228,9 @@ class Particle {
     this.radius = lerp(C.dotSizeMin, C.dotSizeMax, s.tone) * clamp(s.sp / 1.8, 0.7, 1.4);
     this.depth = clamp(s.tone * 0.7 + rand() * 0.3) * 2 - 1;
 
-    const ang = rand() * TAU, dist = (0.15 + rand() * 0.85) * view.diag * C.introSpread * 0.5;
-    this.ix = view.w / 2 + Math.cos(ang) * dist;
-    this.iy = view.h / 2 + Math.sin(ang) * dist;
+    // loose position: anywhere on the hero
+    this.ix = rand() * view.w;
+    this.iy = rand() * view.h;
     this.introDelay = rand() * C.introStagger;
     this.introCurl = (rand() - 0.5) * 2;
 
@@ -241,17 +248,22 @@ class Particle {
     this.driftSpeed = 0.4 + rand() * 0.8;
   }
 
-  target(time: number, introDone: boolean, sp: number, nx: number, ny: number, out: { x: number; y: number; alpha: number; scale: number }) {
+  target(time: number, sp: number, nx: number, ny: number, out: { x: number; y: number; alpha: number; scale: number }) {
     const C = CONFIG;
-    let bx = this.hx, by = this.hy, introAlpha = 1;
-    if (!introDone) {
-      const t = clamp((time - this.introDelay) / C.introDuration);
-      const e = easeOutCubic(t);
-      const curl = (1 - e) * C.introSwirl * this.introCurl * Math.sin(t * Math.PI);
-      bx = lerp(this.ix, this.hx, e) + curl;
-      by = lerp(this.iy, this.hy, e) + curl * 0.6;
-      introAlpha = clamp(t * 3);
-    }
+    const gathered = C.introDuration + C.introStagger;
+    const period = gathered + C.holdDuration + C.outDuration + C.restDuration;
+    const ph = time % period;
+    // 0 = spread over the page, 1 = in place
+    const t = ph < gathered + C.holdDuration
+      ? clamp((ph - this.introDelay) / C.introDuration)
+      : 1 - clamp((ph - gathered - C.holdDuration - this.sStagger * 0.3) / (C.outDuration - 0.3));
+    const k = easeInOutCubic(t);
+    const loose = 1 - k;
+    const curl = loose * C.introSwirl * this.introCurl * Math.sin(t * Math.PI);
+    const drift = 14 * loose;
+    let bx = lerp(this.ix, this.hx, k) + curl + Math.sin(time * this.driftSpeed + this.driftPhase) * drift;
+    let by = lerp(this.iy, this.hy, k) + curl * 0.6 + Math.cos(time * this.driftSpeed + this.driftPhase) * drift;
+    const introAlpha = lerp(C.looseAlpha, 1, k) * clamp(time * 1.5);
     const stag = C.scatterStagger;
     const local = clamp(sp * (1 + stag) - this.sStagger * stag);
     const e = easeInOutCubic(local);
@@ -267,7 +279,7 @@ class Particle {
   }
 }
 
-export default function DottedPortrait({ src, label }: { src: string; label: string }) {
+export default function DottedPortrait({ src, label, areaRef }: { src: string; label: string; areaRef: RefObject<HTMLDivElement | null> }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -278,7 +290,7 @@ export default function DottedPortrait({ src, label }: { src: string; label: str
     const C = CONFIG;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const view: View = { w: 0, h: 0, dpr: 1, diag: 0 };
+    const view: View = { w: 0, h: 0, dpr: 1, diag: 0, box: { x: 0, y: 0, w: 1, h: 1 } };
     const scroll = { target: 0, smooth: 0 };
     const pointer = { x: 0, y: 0, sx: 0, sy: 0, nx: 0, ny: 0, tx: 0, ty: 0, active: false, activeSmooth: 0 };
     const intro = { clock: 0 };
@@ -302,6 +314,8 @@ export default function DottedPortrait({ src, label }: { src: string; label: str
       view.dpr = Math.min(window.devicePixelRatio || 1, C.maxDPR);
       view.w = Math.max(1, Math.round(rect.width));
       view.h = Math.max(1, Math.round(rect.height));
+      const area = areaRef.current?.getBoundingClientRect() ?? rect;
+      view.box = { x: area.left - rect.left, y: area.top - rect.top, w: Math.max(1, area.width), h: Math.max(1, area.height) };
       view.diag = Math.hypot(view.w, view.h);
       canvas.width = Math.round(view.w * view.dpr);
       canvas.height = Math.round(view.h * view.dpr);
@@ -317,7 +331,7 @@ export default function DottedPortrait({ src, label }: { src: string; label: str
         imageBox = { left: L.left, top: L.top, w: L.drawW, h: L.drawH };
       }
       const rand = mulberry32(C.seed);
-      const center = { x: view.w / 2 + C.imageOffsetX, y: view.h / 2 + C.imageOffsetY };
+      const center = { x: view.box.x + view.box.w / 2, y: view.box.y + view.box.h / 2 };
       particles = [];
       for (const s of samples) {
         const r = rand();
@@ -326,7 +340,7 @@ export default function DottedPortrait({ src, label }: { src: string; label: str
         if (r > p) continue;
         particles.push(new Particle(s, rand, center, view));
       }
-      if (replayIntro) intro.clock = reduced ? C.introDuration + C.introStagger + 1 : 0;
+      if (replayIntro) intro.clock = reduced ? C.introDuration + C.introStagger + 0.5 : 0;
       needsDraw = true;
       if (bufX.length < particles.length) {
         const n = particles.length;
@@ -374,19 +388,21 @@ export default function DottedPortrait({ src, label }: { src: string; label: str
       pointer.sy = lerp(pointer.sy, pointer.y, k);
       pointer.activeSmooth = lerp(pointer.activeSmooth, pointer.active ? 1 : 0, damp(6, dt));
 
-      intro.clock += dt;
-      const introDone = intro.clock > C.introDuration + C.introStagger;
+      if (!reduced) intro.clock += dt;
+      const gathered = C.introDuration + C.introStagger;
+      const ph = intro.clock % (gathered + C.holdDuration + C.outDuration + C.restDuration);
+      const holding = ph > gathered && ph < gathered + C.holdDuration;
       const sp = scroll.smooth;
       const f = Math.min(dt * 60, 3);
       const pointerOn = C.pointerMode !== "off" && pointer.active && intro.clock > 0.6;
       const strength = pointerOn ? 1 - C.pointerScrollFade * sp : 0;
 
-      const settled = introDone && sp === 0 && !pointer.active && !motion;
+      const settled = holding && sp === 0 && !pointer.active && !motion;
       if (settled && !needsDraw) { raf = requestAnimationFrame(frame); return; }
       needsDraw = !settled || needsDraw;
       motion = false;
       // hoisted constants: no allocations or repeated lookups inside the per-particle loop
-      const resting = introDone && sp === 0;           // formed state: positions are just the home spots
+      const resting = holding && sp === 0;           // formed state: positions are just the home spots
       const spring = C.spring * f;
       const damping = Math.pow(C.damping, f);
       const R = C.pointerRadius, R2 = R * R;
@@ -399,7 +415,7 @@ export default function DottedPortrait({ src, label }: { src: string; label: str
         let tx: number, ty: number, ta: number, ts: number;
         if (resting) { tx = p.hx; ty = p.hy; ta = p.alpha * C.dotOpacity; ts = 1; }
         else {
-          p.target(intro.clock, introDone, sp, pointer.nx, pointer.ny, TMP);
+          p.target(intro.clock, sp, pointer.nx, pointer.ny, TMP);
           tx = TMP.x; ty = TMP.y; ta = TMP.alpha; ts = TMP.scale;
         }
         // skip all physics for dots that are at rest and untouched
@@ -470,6 +486,7 @@ export default function DottedPortrait({ src, label }: { src: string; label: str
 
     resize();
     ro.observe(wrap);
+    if (areaRef.current) ro.observe(areaRef.current);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onMove, { passive: true });
     window.addEventListener("pointerup", onLeave);
@@ -500,7 +517,7 @@ export default function DottedPortrait({ src, label }: { src: string; label: str
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onLeave);
     };
-  }, [src]);
+  }, [src, areaRef]);
 
   return (
     <div ref={wrapRef} className="pointer-events-none relative h-full w-full overflow-hidden" role="img" aria-label={label}>

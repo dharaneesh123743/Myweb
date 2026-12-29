@@ -5,8 +5,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 export function Mark({ className = "size-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#c8f53b" />
-      <path d="M8 21c5 0 5-10 10-10h6M8 11c5 0 5 10 10 10h6" fill="none" stroke="#070807" strokeWidth="2.6" strokeLinecap="round" />
+      <rect width="32" height="32" rx="9" fill="#e6b794" />
+      <path d="M8 21c5 0 5-10 10-10h6M8 11c5 0 5 10 10 10h6" fill="none" stroke="#8e2f2e" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }

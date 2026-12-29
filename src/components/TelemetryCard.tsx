@@ -38,7 +38,7 @@ export function TelemetryCard() {
   ];
 
   return (
-    <div className="card flex min-w-0 flex-col overflow-hidden shadow-[0_30px_80px_-40px_#c8f53b40]">
+    <div className="card flex min-w-0 flex-col overflow-hidden shadow-[0_30px_80px_-40px_#e6b79440]">
       <div className="flex items-center justify-between border-b border-line px-4 py-3">
         <p className="label">project pipeline</p>
         <button type="button" onClick={run} className="label min-h-8 rounded-full border border-line px-3 hover:text-paper">↻ re-ping</button>

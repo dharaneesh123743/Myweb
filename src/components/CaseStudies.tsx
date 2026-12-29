@@ -87,7 +87,7 @@ export function CaseStudies() {
                 <p className="mt-1">{e.org}</p>
                 <p className="mt-3 text-sm text-mute">{e.detail}</p>
               </div>
-              <span aria-hidden className="absolute left-0 top-0 size-[11px] rounded-full border border-lime bg-ink-2 transition-[background-color,box-shadow] duration-300 group-data-[on]:bg-lime group-data-[on]:shadow-[0_0_0_6px_rgba(200,245,59,0.15)] lg:left-[calc(50%-5px)]" />
+              <span aria-hidden className="absolute left-0 top-0 size-[11px] rounded-full border border-lime bg-ink-2 transition-[background-color,box-shadow] duration-300 group-data-[on]:bg-lime group-data-[on]:shadow-[0_0_0_6px_rgba(230,183,148,0.15)] lg:left-[calc(50%-5px)]" />
             </li>
           ))}
         </ol>

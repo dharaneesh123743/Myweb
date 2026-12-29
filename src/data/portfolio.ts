@@ -45,7 +45,7 @@ export const links = {
   email: "dharaneeshtr07@gmail.com",
   phone: "+91 72008 92702",
   // Served by the current portfolio. Copy the PDF into /public before retiring that site.
-  resume: "https://dharaneesh-portfolio-one.vercel.app/resume/Dharaneesh_TR_Resume.pdf",
+  resume: "/resume/Dharaneesh_TR_Resume.pdf",
   portfolio: "https://dharaneesh-portfolio-one.vercel.app/",
   github: "https://github.com/dharaneesh123743",
   linkedin: "https://www.linkedin.com/in/dharaneeshtr",
