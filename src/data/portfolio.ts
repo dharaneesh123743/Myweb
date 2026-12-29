@@ -108,14 +108,14 @@ export const projects: Project[] = [
     solution:
       "Innovators present their ideas, investors discover the ones that fit, and the platform makes it simple to start a conversation.",
     features: [
-      "Innovator workflow for presenting and pitching ideas",
-      "Investor workflow for browsing and shortlisting",
-      "Idea discovery matched to investor interests",
-      "Direct investor–innovator connections",
+      "Pitch pages with deck, demo video and a private data room behind an NDA",
+      "Investor filters, rule-based match scores, deal pipeline and startup comparison",
+      "Connection requests, chat with file sharing and meeting scheduling",
+      "Admin verification, reporting and blocking, with database row-level security",
     ],
-    stack: ["React.js", "Next.js", "Node.js", "Vercel"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Vercel"],
     card: {
-      image: "/images/projects/pitchbridge.png",
+      image: "/images/projects/pitchbridge-v2.png",
       badge: "Prototype",
       tags: ["Founder", "Prototype", "Marketplace"],
       highlights: [
@@ -123,8 +123,8 @@ export const projects: Project[] = [
         { value: "2-sided", label: "Innovators ↔ investors" },
         { value: "MVP", label: "Prototype stage" },
       ],
-      overview: "PitchBridge (“Pitch. Fund. Grow.”) is a web platform that connects innovators with investors. As founder, I designed the core workflow and the user interface for both sides of the marketplace.",
-      stack: ["React.js", "Next.js", "Node.js", "Vercel"],
+      overview: "PitchBridge (“Pitch. Fund. Grow.”) is a web platform that connects innovators with investors. As founder, I designed the core workflow and the user interface for both sides of the marketplace, now with a shared database, private data rooms, chat and a deal pipeline.",
+      stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "Vercel"],
       impact: [
         { value: "Founder", label: "Role" },
         { value: "2-sided", label: "Innovators ↔ investors" },
