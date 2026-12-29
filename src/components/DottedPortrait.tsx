@@ -352,8 +352,12 @@ export default function DottedPortrait({ src, label, areaRef }: { src: string; l
       }
     };
 
+    // Phones and tablets: the portrait sits below the text, so scrolling to it must not scatter it.
+    const stacked = window.matchMedia("(max-width: 1023px)");
+
     const readScroll = () => {
       if (reduced) return;
+      if (stacked.matches) { scroll.target = 0; return; }
       const range = Math.max(1, window.innerHeight * C.scrollRangeVh);
       scroll.target = clamp(window.scrollY / range);
     };
@@ -388,8 +392,15 @@ export default function DottedPortrait({ src, label, areaRef }: { src: string; l
       pointer.sy = lerp(pointer.sy, pointer.y, k);
       pointer.activeSmooth = lerp(pointer.activeSmooth, pointer.active ? 1 : 0, damp(6, dt));
 
-      if (!reduced) intro.clock += dt;
       const gathered = C.introDuration + C.introStagger;
+      if (!reduced) {
+        const area = stacked.matches ? areaRef.current?.getBoundingClientRect() : undefined;
+        if (!area) intro.clock += dt;
+        else if (area.top > window.innerHeight || area.bottom < 0) intro.clock = 0.7; // off screen: wait, spread out
+        else if (area.top < window.innerHeight * 0.8 || intro.clock > 0.7)
+          intro.clock = Math.min(intro.clock + dt * 1.8, gathered + 0.5);           // on screen: gather, then stay
+        else intro.clock = 0.7;
+      }
       const ph = intro.clock % (gathered + C.holdDuration + C.outDuration + C.restDuration);
       const holding = ph > gathered && ph < gathered + C.holdDuration;
       const sp = scroll.smooth;
